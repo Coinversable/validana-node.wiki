@@ -5,12 +5,14 @@
 * (processor) See the processor for instructions.
 * (non-processor)
   * Download the docker-compose.yml file.
+  * In case you want to target specific versions, rather then latest, modify the context for all services.
   * Fill in the variables in the docker-compose file using the values that the processor has for you as well as choosing a database password. (Alternately you can provide them when starting the docker using `-e VARNAME=VALUE` flags.) You can also modify any other [settings](Config).
   * Run `docker-compose build`.
 
 ### Setup node using docker:
 * (non-processor) Start a postgres server and setup the database using the [setup script](https://github.com/Coinversable/validana-node/blob/master/FullSetupDB.sql). It is recommended to run this on the same system as the node to reduce latency, as all reads/writes need to be done in sequence.
 * Download the Node.Dockerfile file.
+* In case you want to target a specific version, rather then latest, modify the git clone command to point to a specific version.
 * Fill in the variables in the docker file using the values that the processor has for you (or you have yourself) as well as choosing a database password. (Alternately you can provide them when starting the docker using `-e VARNAME=VALUE` flags.)
 * Run `docker build -f Node.Dockerfile -t vnode .` where the node was downloaded.
 
