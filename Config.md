@@ -3,7 +3,7 @@ For all variables you can choose to replace them with an environment variable in
 
 | Name | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
-| ENCRYPTIONKEY | string | NONE | The encryption key used to communicate between nodes. If used only those who have the key can see what data is in the blockchain and who is participating. |
+| ENCRYPTIONKEY | string | NONE | The encryption key used to communicate between nodes. If used only those who have the key can see what data is in the blockchain and who is participating. As processor choose a random length 64 hex string. |
 | DBPASSWORD | string | **NONE** | The password used to connect to the database. |
 | DBUSER | string | processor | The user used to connect to the database. |
 | DBNAME | string | blockchain | The name of the database to connect to. |
