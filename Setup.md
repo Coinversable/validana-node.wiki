@@ -8,7 +8,8 @@
   * Download the [docker-compose.yml](https://raw.githubusercontent.com/Coinversable/validana-node/master/docker-compose.yml) file.
   * In case you want to target specific versions, rather then latest, modify the context for all services.
   * Fill in the variables in the docker-compose file using the values that the processor has for you as well as choosing a database password. (Alternately you can provide them when starting the docker using `-e VARNAME=VALUE` flags.) You can also modify any other [settings](Config).
-  * If you are testing a node on the same computer as the processor make sure to change the the port the node and server listen on to not conflict with the processor.
+    * If you are running a test environment you properly want to add VSERVER_CACHING: 'false' to services.server.environment.
+    * If you are testing a node on the same computer as the processor make sure to change the the port the node and server listen on to not conflict with the processor.
     * If using Windows or Mac you can use host.docker.internal as processor host to connect to your local machine if you have no external ip.
   * Run `docker-compose build`.
 
