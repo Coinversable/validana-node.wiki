@@ -1,5 +1,5 @@
 ## Setup:
-* See also: [System requirements](System_requirements)
+* See also: [System requirements](System-requirements)
 
 ### Setup node and database using docker-compose:
 * (processor) See the processor for instructions.
@@ -22,7 +22,7 @@
 * Run `docker build -f Node.Dockerfile -t vnode .` where the node was downloaded.
 
 ### Setup node standalone:
-* (non-processor) Make sure to read the [security concerns](Security_concerns).
+* (non-processor) Make sure to read the [security concerns](Security-concerns).
 * (non-processor) Start a postgres server and setup the database using the [setup script](https://github.com/Coinversable/validana-node/blob/master/FullSetupDB.sql). It is recommended to run this on the same system as the node to reduce latency, as all reads/writes need to be done in sequence.
 * Clone this repository.
 * Download and install [node.js](https://nodejs.org/en/) and [yarn](https://yarnpkg.com/en/docs/install).
