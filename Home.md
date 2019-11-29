@@ -5,8 +5,8 @@ The node will act as a node for the Validana blockchain. It will connect to the 
 
 Shortcuts:
 * [Setup, Start & Shutdown](Setup)
-  * [System Requirements](System_Requirements)
+  * [System Requirements](System-Requirements)
   * [Example config file](Config)
-* [Security concerns](Security_concerns)
+* [Security concerns](Security-concerns)
 * [Design](https://www.draw.io/?chrome=0#Uhttps%3A%2F%2Fraw.githubusercontent.com%2FCoinversable%2Fvalidana-node%2Fmaster%2FDesign.xml)
   * [P2P block exchange flowchart](https://www.draw.io/?chrome=0#Uhttps%3A%2F%2Fraw.githubusercontent.com%2FCoinversable%2Fvalidana-node%2Fmaster%2FFlowchart.xml)
