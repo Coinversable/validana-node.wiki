@@ -1,20 +1,20 @@
 ## Setup:
 * See also: [System requirements](System-requirements)
+* For a quick test setup docker-compose is properly easiest, however Windows Home does not support docker.
 
 ### Setup node and database using docker-compose:
 * (processor) See the processor for instructions.
 * (non-processor)
-  * Download and install docker ([Windows](https://download.docker.com/win/stable/Docker%20for%20Windows%20Installer.exe), [Mac](https://download.docker.com/mac/stable/Docker.dmg), [Linux](https://docs.docker.com/install/#supported-platforms), you can ignore the popup asking you to create an account).
+  * Download and install docker ([Windows Pro/Education](https://download.docker.com/win/stable/Docker%20for%20Windows%20Installer.exe), [Mac](https://download.docker.com/mac/stable/Docker.dmg), [Linux](https://docs.docker.com/install/#supported-platforms), you can ignore the popup asking you to create an account).
   * Download the [docker-compose.yml](https://raw.githubusercontent.com/Coinversable/validana-node/master/docker-compose.yml) file.
   * In case you want to target specific versions, rather then latest, modify the context for all services.
   * Fill in the variables in the docker-compose file using the values that the processor has for you as well as choosing a database password. (Alternately you can provide them when starting the docker using `-e VARNAME=VALUE` flags.) You can also modify any other [settings](Config).
-    * If you are running a test environment you properly want to add VSERVER_CACHING: 'false' to services.server.environment.
     * If you are testing a node on the same computer as the processor make sure to change the the port the node and server listen on to not conflict with the processor.
     * If using Windows or Mac you can use host.docker.internal as processor host to connect to your local machine if you have no external ip.
   * Run `docker-compose build`.
 
 ### Setup node using docker:
-* Download and install docker ([Windows](https://download.docker.com/win/stable/Docker%20for%20Windows%20Installer.exe), [Mac](https://download.docker.com/mac/stable/Docker.dmg), [Linux](https://docs.docker.com/install/#supported-platforms), you can ignore the popup asking you to create an account).
+* Download and install docker ([Windows Pro/Education](https://download.docker.com/win/stable/Docker%20for%20Windows%20Installer.exe), [Mac](https://download.docker.com/mac/stable/Docker.dmg), [Linux](https://docs.docker.com/install/#supported-platforms), you can ignore the popup asking you to create an account).
 * (non-processor) Start a postgres server and setup the database using the [setup script](https://github.com/Coinversable/validana-node/blob/master/FullSetupDB.sql). It is recommended to run this on the same system as the node to reduce latency, as all reads/writes need to be done in sequence.
 * Download the [Node.Dockerfile](https://raw.githubusercontent.com/Coinversable/validana-node/master/Node.Dockerfile) file.
 * In case you want to target a specific version, rather then latest, modify the git clone command to point to a specific version.
@@ -32,12 +32,12 @@
 
 ## Starting:
 ### Start node and database using docker-compose:
-* The first time use `docker-compose up -d` (From the folder the docker file is in.)
+* The first time or after making changes to the docker-compose.yml file use `docker-compose up -d` (From the folder the docker file is in.)
 * Subsequent times use `docker-compose start` (From the folder the docker file is in.)
 * Log can be viewed using `docker-compose logs` (From the folder the docker file is in.)
 
 ### Start node using docker:
-* The first time use `docker run --name vnode -d vnode`.
+* The first time or after making changes to the Node.Dockerfile file use `docker run --name vnode -d vnode`.
 * Subsequent times use `docker start vnode`.
 * Log can be viewed using `docker logs vnode`.
 
